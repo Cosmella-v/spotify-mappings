@@ -1,3 +1,30 @@
+miniplayer-volume-button:
+  - vTJTMuDgiz0tGXKYoxK3
+  - vlLNw2pxIPYjSvfi
+  - mwBD3O5Pcs_t6eW9QH7a
+progress-bar:
+  - uI8JyD_faatLr66nS5Cb
+  - LS6q7yFFlYCqXoVxEETT
+  - NP0jD9fPfkH_VmIJ4hEg
+  - TywOcKZEqNynWecCiATc
+  - dtlxvrLl80cz9B_ihcuA
+  - kPLEzaZADEAjWLC2
+  - qlztBvYSudkICUPJU5Lk
+  - Nd6cUzZDlHX30QzhnExg
+  - f42lbbUT05gjuREF86Hw
+  - SRfZTwPXaUiVkUEP3uld
+x-progressBar-fillColor:
+  - C_oPDLKHmOSABQwEKgMs
+  - DSFo195E4d4V74MUyRSV
+  - JZ3wV4Y5GgAD0UFsQpE7
+  - TfVTZDI_lRJD2nIOQv3b
+  - dbkoNhkHaGoGEWoY
+  - epWhU7hHGktzlO_dop6z
+  - pghDjOdspOgysFT72xOx
+  - aZtKYi6r4EG1_WHGpmn9
+  - ISEJ4fISQcRgNTF5dVAA
+unk_progressThumb:
+  - qinWev06d0dPqPkQfCov
 miniplayer-smallerPlayerUpsell:
   - _MzIqkUqvXnFzs6PC5GL
   - gDrPbJQiN4Ij2XGL
@@ -41,22 +68,6 @@ miniplayer-play-button:
 miniplayer-controls-list-gap:
   - QvJJnJWhSbtXZfCLd5Ot
   - a7MBMGUd8kJTLxex
-miniplayer-volume-button:
-  - vTJTMuDgiz0tGXKYoxK3
-  - vlLNw2pxIPYjSvfi
-  - mwBD3O5Pcs_t6eW9QH7a
-x-progressBar-fillColor:
-  - C_oPDLKHmOSABQwEKgMs
-  - DSFo195E4d4V74MUyRSV
-  - JZ3wV4Y5GgAD0UFsQpE7
-  - TfVTZDI_lRJD2nIOQv3b
-  - dbkoNhkHaGoGEWoY
-  - epWhU7hHGktzlO_dop6z
-  - pghDjOdspOgysFT72xOx
-  - aZtKYi6r4EG1_WHGpmn9
-  - ISEJ4fISQcRgNTF5dVAA
-unk_progressThumb:
-  - qinWev06d0dPqPkQfCov
 mediaHandle:
   - z4sqUHOpydUxxrX0vrZG
 media:
@@ -71,17 +82,6 @@ contextInfoActions:
   - aMYFDEFgs5t4R9snXvSZ
 jamQrFlip:
   - AHPagzNMycwSjSduHaIn
-progress-bar:
-  - uI8JyD_faatLr66nS5Cb
-  - LS6q7yFFlYCqXoVxEETT
-  - NP0jD9fPfkH_VmIJ4hEg
-  - TywOcKZEqNynWecCiATc
-  - dtlxvrLl80cz9B_ihcuA
-  - kPLEzaZADEAjWLC2
-  - qlztBvYSudkICUPJU5Lk
-  - Nd6cUzZDlHX30QzhnExg
-  - f42lbbUT05gjuREF86Hw
-  - SRfZTwPXaUiVkUEP3uld
 miniplayer-spotifyLogo-container:
   - Wkhm_rqc8_UkWESu
   - HhSuoNJcFUABmoELWriR
