@@ -52,30 +52,23 @@ function urlToRelative(url) {
     return `${u.hostname}/${p}`.replace(/[<>:"|?*]/g, "_");
 }
 
+// Script URLs from the page and from the chunk files. Unlike Sigscan.js this also keeps
+// stylesheets, because FindScan can build signatures from CSS rules too.
 function extractUrls(source, baseUrl, buildBase) {
     const found = new Set();
     const add = (raw, base) => {
         try {
             const u = new URL(raw, base);
             if (!/^https?:$/.test(u.protocol)) return;
-            if (!/\.(?:js|mjs|css)$/.test(u.pathname)) return;
+            if (!/\.(m?js|css)$/.test(u.pathname)) return;
             if (!/(^|\.)spotify(cdn)?\.com$|\.scdn\.co$/.test(u.hostname)) return;
             u.hash = "";
             found.add(u.href);
         } catch { }
     };
-
-    for (const m of source.matchAll(/(?:src|href)\s*=\s*["']([^"']+\.m?js[^"']*)["']/gi)) {
-        add(m[1], baseUrl);
-    }
-
-    for (const m of source.matchAll(/["'`]((?:https?:)?\/\/[^"'`\s\\]+?\.m?js)["'`]/g)) {
-        add(m[1], baseUrl);
-    }
-
-    for (const m of source.matchAll(/["'`]((?:[\w~.-]+\/)*[\w~.-]+\.[0-9a-f]{6,}\.m?js)["'`]/g)) {
-        add(m[1], buildBase || baseUrl);
-    }
+    for (const m of source.matchAll(/(?:src|href)\s*=\s*["']([^"']+\.(?:m?js|css)[^"']*)["']/gi)) add(m[1], baseUrl);
+    for (const m of source.matchAll(/["'`]((?:https?:)?\/\/[^"'`\s\\]+?\.(?:m?js|css))["'`]/g)) add(m[1], baseUrl);
+    for (const m of source.matchAll(/["'`]((?:[\w~.-]+\/)*[\w~.-]+\.[0-9a-f]{6,}\.(?:m?js|css))["'`]/g)) add(m[1], buildBase || baseUrl);
     return found;
 }
 
