@@ -40,6 +40,41 @@ const rules = [
         name: "x-toggle-wrapper",
         map: { keys: ["wrapper", "indicator", "condensed", "indicatorWrapper", "input"], key: "wrapper" },
     },
+    
+    // EmXZMILXH0bP7U461Va6
+    // found: open.spotifycdn.com/cdn/build/web-player/web-player.09cab49b.css @67335 (css rule, 0 declarations)
+    // verified: 1 match in the whole build, all capture EmXZMILXH0bP7U461Va6
+    {
+        name: "Root__globalNav",
+        type: "css",
+        re: /:is\(\[data-cinema-npv-preEnter\],\[data-cinema-npv-duringEnter\],\[data-cinema-npv-preExit\],\[data-cinema-npv-duringExit\]\) \.(?<cls>\w{16,20})\{/,
+    },
+
+    // PbMBx95owTmQYYdfnp3j
+    // found: open.spotifycdn.com/cdn/build/web-player/web-player.09cab49b.css @16495 (css rule, 1 declarations)
+    // verified: 1 match in the whole build, all capture PbMBx95owTmQYYdfnp3j
+    {
+        name: "Root__top-container",
+        type: "css",
+        re: /\.(?<cls>\w{16,20})\{--now-playing-bar-height:72px[;}]/,
+    },
+
+    // XfguPPuhOyP7lnM_PDAI
+    // found: open.spotifycdn.com/cdn/build/web-player/web-player.630c22ed.js @2251017 (js, 13 tokens)
+    // verified: 1 match in the whole build, all capture XfguPPuhOyP7lnM_PDAI
+    {
+        name: "main-globalNav-navLinkActive",
+        type: "js",
+        re: /(?<cls>\w{16,20}):[\w$]+\}\),"aria-label":[\w$]+\.[\w$]+\.get/,
+    },
+    
+    // BZtenCo63gr6Pz1mZxrC
+    // found: open.spotifycdn.com/cdn/build/web-player/web-player.630c22ed.js @1222016 (export map, 2 keys)
+    // verified: 1 match in the whole build, all capture BZtenCo63gr6Pz1mZxrC
+    {
+        name: "main-contextMenu-tippy",
+        map: { keys: ["container","fadeIn"], key: "container" },
+    },
 
     // Global nav: <div #global-nav-bar> > ... > <div class=searchContainer> [home button][search input]
     {

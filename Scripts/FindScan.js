@@ -1,6 +1,6 @@
 "use strict";
 /*
- * FindScan - generate a sigscan rule for a named element.
+ * FindScan.js - generate a sigscan rule
  *
  *   node FindScan "x-toggle-wrapper" --dir <build folder | build.zip>
  *
@@ -13,7 +13,7 @@
  *        - js    : a regex over the minified code around the class name
  *        - css   : a regex over the rule `.cls{decl;decl...`
  *   3. Verifies the signature against the whole build and prints a rule you can
- *      paste into Scripts/Patten/WebPlayer/web-player-scan.js.
+ *      paste
  *
  * If none of the known hashes are in the build any more (Spotify rotated them):
  *   - x-<module>-<key> names are resolved from sibling names (same module key set)
@@ -38,7 +38,10 @@ const USAGE = `Usage:
   node FindScan "<name>" [--dir <folder|.zip>] [options]
 
 Options:
-  --dir <path>        Folder (or .zip) holding the web player build. Default: $SPOTIFY_DIR
+  --dir <path>        Folder (or .zip) holding the web player build. Default: $SPOTIFY_DIR.
+                      If it is missing or doesn't exist, the build is downloaded from
+                      $SPOTIFY_URL (default https://open.spotify.com/) 
+  --save <folder>     Keep a downloaded build in <folder> so later runs can use --dir <folder>
   --hash <class>      Use this hashed class instead of looking <name> up in the mappings
   --near "<literal>"  List hashed classes that sit next to a literal string (to find a new hash)
   --mappings <file>   Mappings yaml (default: ../mappings.yaml)
@@ -47,6 +50,7 @@ Options:
   --help              This text
 
 Examples:
+  node FindScan "main-topBar-searchBar"                 # downloads the live web player
   node FindScan "main-topBar-searchBar" --dir ./build
   node FindScan "x-toggle-wrapper" --dir ~/Downloads/Spotify.zip
   node FindScan "my-new-name" --hash AbCdEf0123456789xyZ_ --dir ./build
@@ -100,22 +104,179 @@ function walk(dir, acc = []) {
     return acc;
 }
 
-function loadBuild(input) {
+// ------------------------------------------------- download (same method as Sigscan.js)
+
+const START_URL = process.env.SPOTIFY_URL || "https://open.spotify.com/";
+const USER_AGENT =
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
+    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+const CONCURRENCY = 8;
+const MAX_FILES = 2000;
+
+async function fetchText(url) {
+    const res = await fetch(url, { headers: { "user-agent": USER_AGENT, accept: "*/*" }, redirect: "follow" });
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    return res.text();
+}
+
+function urlToRelative(url) {
+    const u = new URL(url);
+    let p = u.pathname.replace(/^\/+/, "");
+    if (!p || p.endsWith("/")) p += "index.html";
+    return `${u.hostname}/${p}`.replace(/[<>:"|?*]/g, "_");
+}
+
+// Script URLs from the page and from the chunk files. Unlike Sigscan.js this also keeps
+// stylesheets, because FindScan can build signatures from CSS rules too.
+function extractUrls(source, baseUrl, buildBase) {
+    const found = new Set();
+    const add = (raw, base) => {
+        try {
+            const u = new URL(raw, base);
+            if (!/^https?:$/.test(u.protocol)) return;
+            if (!/\.(m?js|css)$/.test(u.pathname)) return;
+            if (!/(^|\.)spotify(cdn)?\.com$|\.scdn\.co$/.test(u.hostname)) return;
+            u.hash = "";
+            found.add(u.href);
+        } catch { }
+    };
+    for (const m of source.matchAll(/(?:src|href)\s*=\s*["']([^"']+\.(?:m?js|css)[^"']*)["']/gi)) add(m[1], baseUrl);
+    for (const m of source.matchAll(/["'`]((?:https?:)?\/\/[^"'`\s\\]+?\.(?:m?js|css))["'`]/g)) add(m[1], baseUrl);
+    for (const m of source.matchAll(/["'`]((?:[\w~.-]+\/)*[\w~.-]+\.[0-9a-f]{6,}\.(?:m?js|css))["'`]/g)) add(m[1], buildBase || baseUrl);
+    return found;
+}
+
+function* flatMaps(text) {
+    const re = /\{((?:(?:[\w$]+|"[^"]*"):"[^"]*",?)+)\}/g;
+    for (const m of text.matchAll(re)) {
+        const map = {};
+        for (const e of m[1].matchAll(/(?:([\w$]+)|"([^"]*)"):"([^"]*)"/g)) map[e[1] ?? e[2]] = e[3];
+        yield map;
+    }
+}
+
+// Webpack-style lazy chunk maps, both layouts:
+//   {"pip-mini-player":"1fadab3f"}   or   {1234:"pip-mini-player"} + {1234:"1fadab3f"}
+function discoverLazyChunks(files, buildBase, wanted) {
+    const HEX = /^[0-9a-f]{6,}$/;
+    const nameMap = {};
+    const hashMaps = [];
+    for (const f of files) {
+        for (const map of flatMaps(f.text)) {
+            const keys = Object.keys(map);
+            const vals = Object.values(map);
+            if (vals.every(v => HEX.test(v))) hashMaps.push(map);
+            else if (keys.every(k => /^\d+$/.test(k)) && vals.every(v => /^[\w~.-]+$/.test(v))) Object.assign(nameMap, map);
+        }
+    }
+    const urls = new Set();
+    for (const map of hashMaps) {
+        for (const [key, hash] of Object.entries(map)) {
+            const name = nameMap[key] ?? key;
+            if (!wanted.test(name)) continue;
+            for (const ext of ["js", "css"]) urls.add(`${buildBase}${name}.${hash}.${ext}`);
+        }
+    }
+    return urls;
+}
+
+async function downloadWebPlayer(destDir) {
+    const files = new Map(); // url -> { text }
+    const seen = new Set();
+    let buildBase = null;
+
+    const save = (url, content) => {
+        const full = path.join(destDir, urlToRelative(url));
+        fs.mkdirSync(path.dirname(full), { recursive: true });
+        fs.writeFileSync(full, content, "utf8");
+        files.set(url, { text: content });
+    };
+
+    console.error(`No build folder given, downloading ${START_URL} ...`);
+    const html = await fetchText(START_URL);
+    save(START_URL, html);
+
+    const fromHtml = [...extractUrls(html, START_URL, null)];
+    const queue = [...fromHtml];
+
+    for (const u of queue) {
+        const m = u.match(/^(.*\/)web-player\.[0-9a-f]+\.js/);
+        if (m) { buildBase = m[1]; break; }
+    }
+    if (!buildBase) {
+        for (const u of queue) {
+            const m = u.match(/^(.*\/cdn\/build\/web-player\/)/);
+            if (m) { buildBase = m[1]; break; }
+        }
+    }
+    console.error(`  build folder: ${buildBase || "(not found)"}`);
+
+    async function drain() {
+        while (queue.length && files.size < MAX_FILES) {
+            const batch = queue.splice(0, CONCURRENCY).filter(u => !seen.has(u));
+            batch.forEach(u => seen.add(u));
+            const results = await Promise.all(batch.map(async url => {
+                try {
+                    return { url, text: await fetchText(url) };
+                } catch (e) {
+                    // 403/404 are expected for the js/css guesses of lazy chunks
+                    if (!/^(403|404)/.test(e.message)) console.error(`  skip ${url} (${e.message})`);
+                    return null;
+                }
+            }));
+            for (const r of results) {
+                if (!r) continue;
+                save(r.url, r.text);
+                for (const next of extractUrls(r.text, r.url, buildBase)) if (!seen.has(next)) queue.push(next);
+            }
+        }
+    }
+    await drain();
+
+    if (buildBase) {
+        const LAZY = (process.env.SPOTIFY_LAZY || "pip-mini-player,vendor~web-player").split(",").map(x => x.trim()).filter(Boolean);
+        const wanted = new RegExp(LAZY.map(esc).join("|"));
+        for (let pass = 0; pass < 3; pass++) { // new chunks can reference more chunks
+            const candidates = [...discoverLazyChunks([...files.values()], buildBase, wanted)].filter(u => !seen.has(u));
+            if (!candidates.length) break;
+            queue.push(...candidates);
+            await drain();
+        }
+    } else {
+        console.error("  could not work out the build folder, skipping lazy chunks.");
+    }
+    console.error(`  downloaded ${files.size} files.`);
+}
+
+async function loadBuild(input, saveTo) {
     let root = input;
     let cleanup = () => { };
-    if (/\.zip$/i.test(input)) {
-        root = fs.mkdtempSync(path.join(os.tmpdir(), "findscan-"));
-        cleanup = () => fs.rmSync(root, { recursive: true, force: true });
+    const tmp = () => {
+        const d = fs.mkdtempSync(path.join(os.tmpdir(), "findscan-"));
+        cleanup = () => fs.rmSync(d, { recursive: true, force: true });
+        return d;
+    };
+
+    if (input && /\.zip$/i.test(input) && fs.existsSync(input)) {
+        root = tmp();
         try {
             execFileSync("unzip", ["-q", "-o", input, "-d", root], { stdio: "ignore" });
         } catch {
             // Windows 10+ ships bsdtar, which reads zips
             execFileSync("tar", ["-xf", input, "-C", root], { stdio: "ignore" });
         }
+    } else if (!input || !fs.existsSync(input) || !fs.statSync(input).isDirectory()) {
+        if (input) console.error(`"${input}" not found.`);
+        if (saveTo) {
+            root = path.resolve(saveTo);
+            fs.mkdirSync(root, { recursive: true });
+        } else {
+            root = tmp();
+        }
+        await downloadWebPlayer(root);
+        if (saveTo) console.error(`  saved to ${root}`);
     }
-    if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
-        throw new Error(`Not a folder: ${root}`);
-    }
+
     const files = walk(root)
         .sort()
         .map(p => ({
@@ -448,19 +609,19 @@ function formatRule(name, sig) {
     return lines.join("\n");
 }
 
-function main() {
+async function main() {
     const args = parseArgs(process.argv.slice(2));
     if (args.flags.help) {
         console.log(USAGE);
         return;
     }
     const dir = args.flags.dir || process.env.SPOTIFY_DIR;
-    if (!dir || (!args._.length && !args.flags.near)) {
+    if (!args._.length && !args.flags.near) {
         console.error(USAGE);
         process.exit(1);
     }
 
-    const { files, cleanup } = loadBuild(dir);
+    const { files, cleanup } = await loadBuild(dir, args.flags.save);
     try {
         if (!files.length) throw new Error(`No .js/.css files found in ${dir}`);
 
@@ -486,6 +647,7 @@ function main() {
                 const close = Object.keys(mappings).filter(n => n.toLowerCase().includes(lower)).slice(0, 15);
                 console.error(`"${name}" is not in the mappings.` + (close.length ? ` Did you mean:\n  ${close.join("\n  ")}` : ""));
                 console.error("For a new name pass the class with --hash <class>.");
+                cleanup();
                 process.exit(1);
             }
             targets = known.filter(h => findOccurrences(files, h, 1).length);
@@ -500,6 +662,7 @@ function main() {
                 } else {
                     console.error(`None of the ${known.length} known hashes for "${name}" exist in this build.`);
                     console.error('Find the new one with --near "<nearby literal>" and re-run with --hash <class>.');
+                    cleanup();
                     process.exit(2);
                 }
             }
@@ -538,4 +701,7 @@ function main() {
     }
 }
 
-main();
+main().catch(err => {
+    console.error(err.message || err);
+    process.exit(1);
+});
