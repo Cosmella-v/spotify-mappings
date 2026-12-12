@@ -58,7 +58,7 @@ function extractUrls(source, baseUrl, buildBase) {
         try {
             const u = new URL(raw, base);
             if (!/^https?:$/.test(u.protocol)) return;
-            if (!u.pathname.endsWith(".js") && !u.pathname.endsWith(".mjs")) return;
+            if (!/\.(?:js|mjs|css)$/.test(u.pathname)) return;
             if (!/(^|\.)spotify(cdn)?\.com$|\.scdn\.co$/.test(u.hostname)) return;
             u.hash = "";
             found.add(u.href);
@@ -404,6 +404,7 @@ async function main() {
             runPatterns({ player, files, hash, workDir });
         }
     } finally {
+        //console.log(`working ${workDir}`);
         fs.rmSync(workDir, { recursive: true, force: true });
     }
 }
