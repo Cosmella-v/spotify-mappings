@@ -34,6 +34,25 @@ x-toggle-wrapper:
   - EfbfTM0KTu1pLQTum6iN
   - eYM6pbrEd35TTR2AjDvm
   - cmooBkNUnL3kDryS9pkl
+Root__globalNav:
+  - EmXZMILXH0bP7U461Va6
+  - bQetA_KiP9n0DQVcGa7m
+  - nRSfonXHVr6utXYgk2Ui
+  - qPaMr9Jzt0_Doy3C
+  - wgtzoAN2iFV0pENAqJko
+  - wp7mZFPzV7Qmo51F0NA_
+  - xm_MX36sF5lGrSsRDUeG
+  - rLb4jRJmAjuDMN1b9Atw
+  - Ho539Cb0LwVdYEIDfHCW
+Root__top-container:
+  - PbMBx95owTmQYYdfnp3j
+  - EBaYbNDGXQwyHfWHwQvJ
+  - POZtIm1wHFiwlxZY5i0a
+  - ZQftYELq0aOsg6tPbVbV
+  - iRGr6yO6lPcAKUoT
+  - zXqmJUq4Orp0Adt90GGA
+  - bokji1jrN2MBe7RA0384
+  - LiEjwLua6RNBCvlysAT2
 main-globalNav-navLinkActive:
   - XfguPPuhOyP7lnM_PDAI
   - AonZ39aVKATRTjY28Uww
@@ -5272,16 +5291,6 @@ Root__cinema-view--controls-hidden:
   - tBQyfpgvFhiTLE0TJS4t
   - YtT1oBJ3pomfrOqSKbku
   - vuH0M39YBalvELx4DAbB
-Root__globalNav:
-  - bQetA_KiP9n0DQVcGa7m
-  - nRSfonXHVr6utXYgk2Ui
-  - qPaMr9Jzt0_Doy3C
-  - wgtzoAN2iFV0pENAqJko
-  - wp7mZFPzV7Qmo51F0NA_
-  - xm_MX36sF5lGrSsRDUeG
-  - rLb4jRJmAjuDMN1b9Atw
-  - Ho539Cb0LwVdYEIDfHCW
-  - EmXZMILXH0bP7U461Va6
 Root__main-view:
   - B0fBZOXNHNc2YVYO
   - R1kU6b2KxZc8FWfbYf3m
@@ -5376,15 +5385,6 @@ Root__right-sidebar-peekContent:
   - qwR6HM7Bvyuy2mpEV0GL
 Root__top-bar:
   - PHgyArRLVFknlaOm31ID
-Root__top-container:
-  - EBaYbNDGXQwyHfWHwQvJ
-  - POZtIm1wHFiwlxZY5i0a
-  - ZQftYELq0aOsg6tPbVbV
-  - iRGr6yO6lPcAKUoT
-  - zXqmJUq4Orp0Adt90GGA
-  - bokji1jrN2MBe7RA0384
-  - LiEjwLua6RNBCvlysAT2
-  - PbMBx95owTmQYYdfnp3j
 Root__top-container--has-notice-bar:
   - H1bRFdpa3qfekTVTeDwC
 Root__top-container--right-sidebar-hidden:
