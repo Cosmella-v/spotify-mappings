@@ -17,8 +17,10 @@ jobs:
       - name: Push to GitLab
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          HOST: gitlab.com
+          REPO_PATH: Cosmella-v/spotify-mappings-gh-mirror.git
         run: |
-          if ! git push --mirror https://oauth2:${GITLAB_TOKEN}@https://gitlab.com; then
+          if ! git push --mirror "https://oauth2:${GITLAB_TOKEN}@${HOST}/${REPO_PATH}"; then
             echo "::error title=GitLab Mirror Failed::Could not push changes to GitLab. Check that GITLAB_TOKEN is valid, not expired, and has write_repository permissions."
             exit 1
           fi
