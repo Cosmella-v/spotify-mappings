@@ -1,0 +1,25 @@
+name: Mirror to GitLab
+
+on:
+  push:
+    branches: ['*']
+    tags: ['*']
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          if ! git push --mirror https://oauth2:${GITLAB_TOKEN}@https://gitlab.com; then
+            echo "::error title=GitLab Mirror Failed::Could not push changes to GitLab. Check that GITLAB_TOKEN is valid, not expired, and has write_repository permissions."
+            exit 1
+          fi
+          echo "Successfully mirrored repository to GitLab!"

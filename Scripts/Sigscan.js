@@ -52,8 +52,6 @@ function urlToRelative(url) {
     return `${u.hostname}/${p}`.replace(/[<>:"|?*]/g, "_");
 }
 
-// Script URLs from the page and from the chunk files. Unlike Sigscan.js this also keeps
-// stylesheets, because FindScan can build signatures from CSS rules too.
 function extractUrls(source, baseUrl, buildBase) {
     const found = new Set();
     const add = (raw, base) => {
