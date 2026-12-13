@@ -1,6 +1,6 @@
 # Spotify mappings
 Mappings for the website version of spotify! split between the miniplayer and the main website
-
+[![Gitlabs Mirror](https://github.com/Cosmella-v/spotify-mappings/actions/workflows/gitlabs.yml/badge.svg)](https://github.com/Cosmella-v/spotify-mappings/actions/workflows/gitlabs.yml) [![Mappings](https://github.com/Cosmella-v/spotify-mappings/actions/workflows/updateMappings.yml/badge.svg)](https://github.com/Cosmella-v/spotify-mappings/actions/workflows/updateMappings.yml)
 How to use:
 - use the mappings.yaml or the mappings.json for mappings!
 
