@@ -18,9 +18,9 @@ jobs:
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
           HOST: gitlab.com
-          PATH: Cosmella-v/spotify-mappings-gh-mirror.git
+          REPO_PATH: Cosmella-v/spotify-mappings-gh-mirror.git
         run: |
-          REMOTE_URL="https://oauth2:${GITLAB_TOKEN}@${HOST}/${PATH}"
+          REMOTE_URL="https://oauth2:${GITLAB_TOKEN}@${HOST}/${REPO_PATH}"
           if ! git push --prune "$REMOTE_URL" +refs/heads/*:refs/heads/* +refs/tags/*:refs/tags/*; then
             echo "::error title=GitLab Mirror Failed::Could not push changes to GitLab. Check that GITLAB_TOKEN is valid, not expired, and has write_repository permissions."
             exit 1
