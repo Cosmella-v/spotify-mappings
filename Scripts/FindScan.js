@@ -20,7 +20,6 @@
  *   - otherwise use  --near "<stable literal>"  to list hashes next to a literal,
  *     then re-run with  --hash <newHash>.
  */
-
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
