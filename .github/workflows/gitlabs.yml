@@ -1,6 +1,10 @@
 name: Mirror to GitLab
 
 on:
+  workflow_run:
+    workflows: ["updateMappings"]
+    types:
+      - completed
   push:
     branches: ['*']
     tags: ['*']
