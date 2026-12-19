@@ -1,8 +1,5 @@
 # for mappings that are not included into spiceify for some reason or for updating the web client
 
-main-dropDown-dropDown:
-- MiV511XbYLgWc8rDtHQH
-
 progress-bar:
 - SRfZTwPXaUiVkUEP3uld
 
@@ -90,6 +87,7 @@ x-toggle-indicator:
 
 main-dropDown-dropDown:
 - ZdgcJGtHav3WvlVH9xbl
+- MiV511XbYLgWc8rDtHQH
 
 main-globalNav-searchInputWrapper:
 - HYAdp74EPSxNXv5y43K2
