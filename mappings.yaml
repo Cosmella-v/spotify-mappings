@@ -117,6 +117,26 @@ main-globalNav-searchContainer:
   - cBG44x2UcTPdhMzLR_Dg
   - hNBUDYO24glgyY9zDV8P
   - oxFroaXCJTMXfoZDaaf1
+main-yourLibraryX-entryPoints:
+  - yAneh8mS1FolwrgwEr9D
+  - EZFyDnuQnx5hw78phLqP
+  - LzEeFRy7mTU6vYkC
+  - OR9izNpUGviUYBP_yQR2
+  - lHJd4oSttKLxkxuoZ0Lr
+  - xRfCAvFW8cYm6at0bIng
+  - jpHQLr33ZT5pJGBVFmjJ
+  - u3xv0vOK9EJmOplXOrhG
+  - sLuHYeDTjzxOqDrUMe7I
+main-yourLibraryX-library:
+  - U8pWs66XaNepy9_eLqLk
+  - bbnZAUOa3NQHoL3gTSPA
+  - doInDAjF8E_MHAPBv9fb
+  - hjb8tUL3rpUa0ez4ZtAj
+  - rhZqj3QbXSg3tlhK
+  - wM72343CksOCaL3bZvKK
+  - pYAcF6iYbY9AXoobvgmd
+  - VRuLKilUPNI51gwWqicm
+  - fzHPhMo0kcyncLiwFUUZ
 main-topBar-searchBar:
   - RYFwfQTMR9mVodv10kWY
   - CFfhVwF52u3lETJ8lRWE
@@ -135,75 +155,6 @@ x-searchInput-searchInputInput:
   - G6DTKTXv84e45RiSjFSv
   - K3dHQa47PC2Zd2e3VSHl
   - llXIo5k34oirOybWOAyl
-miniplayer-smallerPlayerUpsell:
-  - _MzIqkUqvXnFzs6PC5GL
-  - gDrPbJQiN4Ij2XGL
-  - gJ2Pte0tSDq7mRhzL_cb
-miniplayer-likeSong:
-  - I_U8VxUEkqjpBUqhe0Yf
-miniplayer-shuffleButton-active:
-  - _QIaMww_F2Pew2EED7Si
-miniplayer-repeatButton-active:
-  - iXMdjBIomEigmZnzEJhY
-unk_overlay:
-  - FPOUnNIK5sEJxgYePOe7
-unk_overlayTitle:
-  - QCu2KIjyoz3lEIKNrBGQ
-miniplayer-spotifyLogo_container:
-  - qBR9ZwNQwuXveU9pFUDu
-unk_overlayExtra:
-  - vRYCk4mjd7ZiGinm1lAw
-unk_overlayActions:
-  - hMTqNr62GcikVrHZpvI9
-miniplayer-container:
-  - ARdTwt0PuIoYx7R0BrJz
-  - LIPGd48LPGcsxVD9
-  - EUJVBvHdIVLdTaMk7_Ed
-main:
-  - JQpolEIyZYKI45mcyx4H
-miniplayer-background:
-  - DtdEU6DW3N6BYDMA_78l
-  - eGjSR6DCYZVI1Q32
-unk_controlsOverlay:
-  - n7BS2oAfcAoFbbqZ2YkA
-unk_windowButton:
-  - O18Fj7ar4YTYwb_d0sB7
-miniplayer-album-icon-container:
-  - zP8RkaHAmFjjFP0aF9Uf
-  - hukQHjDtM7_96LTo
-miniplayer-album-title:
-  - pIRf1dOxi5AFfcuAa15H
-  - cCcuw1qLMjQ3E9p3C4pg
-  - q9RjarbB5YMSfz3E
-miniplayer-album-artist:
-  - A2Hs2uQfC_nJgtItEPzg
-  - kPqLzCvWMQpO0NL5LgBb
-  - MROt6N1uTNw2xPlq
-miniplayer-controls-container:
-  - kia0vSwLS5OGxfNkwx4I
-  - iwppiS3kF5ERBTAC
-  - mM_WSx5yRBWqdDUmT4g4
-miniplayer-play-button:
-  - emmypqxN0Xp0bDur3XGm
-  - R_gfwL5sptgJJuwd
-  - ntmYgeI_EoEMrqR70wBj
-miniplayer-controls-list-gap:
-  - QvJJnJWhSbtXZfCLd5Ot
-  - a7MBMGUd8kJTLxex
-mediaHandle:
-  - z4sqUHOpydUxxrX0vrZG
-media:
-  - bZbahvfcpU50g8Bgtnp7
-mediaVideo:
-  - oIpWW8LLxqB_7TPuv5PS
-contextInfo:
-  - TPZno1KJmHjxqVoa_NBm
-contextInfoMedium:
-  - biYxJApyzc1MqhNhAglP
-contextInfoActions:
-  - aMYFDEFgs5t4R9snXvSZ
-jamQrFlip:
-  - AHPagzNMycwSjSduHaIn
 progress-bar:
   - uI8JyD_faatLr66nS5Cb
   - LS6q7yFFlYCqXoVxEETT
@@ -227,17 +178,96 @@ x-progressBar-fillColor:
   - ISEJ4fISQcRgNTF5dVAA
 unk_progressThumb:
   - qinWev06d0dPqPkQfCov
+miniplayer-smallerPlayerUpsell:
+  - _MzIqkUqvXnFzs6PC5GL
+  - gDrPbJQiN4Ij2XGL
+  - gJ2Pte0tSDq7mRhzL_cb
+miniplayer-likeSong:
+  - I_U8VxUEkqjpBUqhe0Yf
+miniplayer-shuffleButton-active:
+  - _QIaMww_F2Pew2EED7Si
+miniplayer-repeatButton-active:
+  - iXMdjBIomEigmZnzEJhY
+overlay:
+  - FPOUnNIK5sEJxgYePOe7
+unk_overlayTitle:
+  - QCu2KIjyoz3lEIKNrBGQ
+miniplayer-spotifyLogo_container:
+  - qBR9ZwNQwuXveU9pFUDu
+unk_overlayExtra:
+  - vRYCk4mjd7ZiGinm1lAw
+unk_overlayActions:
+  - hMTqNr62GcikVrHZpvI9
+miniplayer-container:
+  - ARdTwt0PuIoYx7R0BrJz
+  - LIPGd48LPGcsxVD9
+  - EUJVBvHdIVLdTaMk7_Ed
+main:
+  - JQpolEIyZYKI45mcyx4H
+miniplayer-background:
+  - DtdEU6DW3N6BYDMA_78l
+  - eGjSR6DCYZVI1Q32
+miniplayer-small-controls-container:
+  - n7BS2oAfcAoFbbqZ2YkA
+unk_windowButton:
+  - O18Fj7ar4YTYwb_d0sB7
+miniplayer-album-icon-container:
+  - zP8RkaHAmFjjFP0aF9Uf
+  - hukQHjDtM7_96LTo
+miniplayer-album-title:
+  - pIRf1dOxi5AFfcuAa15H
+  - cCcuw1qLMjQ3E9p3C4pg
+  - q9RjarbB5YMSfz3E
+miniplayer-album-artist:
+  - A2Hs2uQfC_nJgtItEPzg
+  - kPqLzCvWMQpO0NL5LgBb
+  - MROt6N1uTNw2xPlq
+miniplayer-control-buttons-container:
+  - kia0vSwLS5OGxfNkwx4I
+miniplayer-play-button-container:
+  - emmypqxN0Xp0bDur3XGm
+miniplayer-share-button-container:
+  - e6TvsGvSQBbsCCow3_zi
+miniplayer-previous-song-button-container:
+  - rViq4TGvzMQunoHYgDzh
+miniplayer-next-song-button-container:
+  - BBw8SfQz8Vw4K16sYqtx
+miniplayer-repeat-button-container:
+  - fANmkEsldcYaDiDk5wJL
+miniplayer-controls-list-gap:
+  - QvJJnJWhSbtXZfCLd5Ot
+  - a7MBMGUd8kJTLxex
+mediaHandle:
+  - z4sqUHOpydUxxrX0vrZG
+media:
+  - bZbahvfcpU50g8Bgtnp7
+mediaVideo:
+  - oIpWW8LLxqB_7TPuv5PS
+contextInfo:
+  - TPZno1KJmHjxqVoa_NBm
+contextInfoMedium:
+  - biYxJApyzc1MqhNhAglP
+contextInfoActions:
+  - aMYFDEFgs5t4R9snXvSZ
+jamQrFlip:
+  - AHPagzNMycwSjSduHaIn
 miniplayer-spotifyLogo-container:
   - Wkhm_rqc8_UkWESu
   - HhSuoNJcFUABmoELWriR
 miniplayer-album-gap:
   - EeSxqdf1LCcrscAz
+miniplayer-controls-container:
+  - iwppiS3kF5ERBTAC
+  - mM_WSx5yRBWqdDUmT4g4
 miniplayer-volume-button:
   - vlLNw2pxIPYjSvfi
   - mwBD3O5Pcs_t6eW9QH7a
 miniplayer-prev:
   - cw4YZDWZMcYeCb9j
   - JqqIxgOikp1m6YtS5gM9
+miniplayer-play-button:
+  - R_gfwL5sptgJJuwd
+  - ntmYgeI_EoEMrqR70wBj
 miniplayer-next:
   - qkHHkOBCrq1cfA6qXdgR
 miniplayer-repeat-button:
@@ -4556,16 +4586,6 @@ main-yourLibraryX-collapseButtonWrapper:
   - i_FRcsaqNCEJmoyObIP0
 main-yourLibraryX-createButton:
   - ksmcxhImUuj3_s1lcIm0
-main-yourLibraryX-entryPoints:
-  - EZFyDnuQnx5hw78phLqP
-  - LzEeFRy7mTU6vYkC
-  - OR9izNpUGviUYBP_yQR2
-  - lHJd4oSttKLxkxuoZ0Lr
-  - xRfCAvFW8cYm6at0bIng
-  - jpHQLr33ZT5pJGBVFmjJ
-  - u3xv0vOK9EJmOplXOrhG
-  - sLuHYeDTjzxOqDrUMe7I
-  - yAneh8mS1FolwrgwEr9D
 main-yourLibraryX-filterArea:
   - U9IblwAQPPLiYT7AX6uC
   - bNIdoiXcaYCrJ5Do
@@ -4616,16 +4636,6 @@ main-yourLibraryX-isFlattened:
   - TiJahFhH6KZaibhRtEOA
 main-yourLibraryX-isScrolled:
   - y2UicQnlTq148rL8Y0jp
-main-yourLibraryX-library:
-  - bbnZAUOa3NQHoL3gTSPA
-  - doInDAjF8E_MHAPBv9fb
-  - hjb8tUL3rpUa0ez4ZtAj
-  - rhZqj3QbXSg3tlhK
-  - wM72343CksOCaL3bZvKK
-  - pYAcF6iYbY9AXoobvgmd
-  - VRuLKilUPNI51gwWqicm
-  - fzHPhMo0kcyncLiwFUUZ
-  - U8pWs66XaNepy9_eLqLk
 main-yourLibraryX-libraryAfterDrop:
   - g581mszC8syz99uMMWsr
 main-yourLibraryX-libraryBeforeDrop:
