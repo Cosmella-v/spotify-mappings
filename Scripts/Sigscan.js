@@ -210,9 +210,9 @@ async function downloadWebPlayer(destDir) {
 
     await drain();
 
-    const LAZY = (process.env.SPOTIFY_LAZY || "pip-mini-player,vendor~web-player")
+    const LAZY = (process.env.SPOTIFY_LAZY || "*")
         .split(",").map(s => s.trim()).filter(Boolean);
-    const wanted = new RegExp(LAZY.map(escRe).join("|"));
+    const wanted = LAZY.includes("*") ? /./ : new RegExp(LAZY.map(esc).join("|")); // SPOTIFY_LAZY=* -> every chunk
 
     if (buildBase) {
         let totalFound = 0;

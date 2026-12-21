@@ -233,8 +233,8 @@ async function downloadWebPlayer(destDir) {
     await drain();
 
     if (buildBase) {
-        const LAZY = (process.env.SPOTIFY_LAZY || "pip-mini-player,vendor~web-player").split(",").map(x => x.trim()).filter(Boolean);
-        const wanted = new RegExp(LAZY.map(esc).join("|"));
+        const LAZY = (process.env.SPOTIFY_LAZY || "*").split(",").map(x => x.trim()).filter(Boolean);
+        const wanted = LAZY.includes("*") ? /./ : new RegExp(LAZY.map(esc).join("|"));
         for (let pass = 0; pass < 3; pass++) { // new chunks can reference more chunks
             const candidates = [...discoverLazyChunks([...files.values()], buildBase, wanted)].filter(u => !seen.has(u));
             if (!candidates.length) break;

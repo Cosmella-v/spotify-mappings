@@ -75,6 +75,41 @@ const rules = [
         name: "main-contextMenu-tippy",
         map: { keys: ["container","fadeIn"], key: "container" },
     },
+	
+	// skPy8s8VBL2W3a3lo8zz
+	// found: open.spotifycdn.com/cdn/build/web-player/dwp-now-playing-bar.ba40a300.css @8849 (css rule, 2 declarations)
+	// verified: 1 match in the whole build, all capture skPy8s8VBL2W3a3lo8zz
+	{
+		name: "main-genericButton-buttonActiveDot",
+		type: "css",
+		re: /\.\w{16,20}\.(?<cls>\w{16,20}):after\{content:"";background-color:var\(--toggle-button-indicator-color,#1db954\)[;}]/,
+	},
+	// igMNyIQ_aStQZHNNQL8L
+	// found: open.spotifycdn.com/cdn/build/web-player/dwp-now-playing-bar.ba40a300.css @7583 (css rule, 1 declarations)
+	// verified: 1 match in the whole build, all capture igMNyIQ_aStQZHNNQL8L
+	{
+		name: "main-genericButton-buttonActive",
+		type: "css",
+		re: /\.\w{16,20}\.(?<cls>\w{16,20})\{color:var\(--toggle-button-active-color,#1db954\)\}/,
+	},
+	
+	// MiV511XbYLgWc8rDtHQH
+	// found: open.spotifycdn.com/cdn/build/web-player/xpui-debug-window-contents.5c24137f.css @15168 (css rule, 1 declarations)
+	// verified: 3 matches in the whole build, all capture MiV511XbYLgWc8rDtHQH
+	{
+		name: "main-dropDown-dropDown",
+		type: "css",
+		re: /\.(?<cls>\w{16,20})\{letter-spacing:\.24px[;}]/,
+	},
+	
+	// IUYGQ1ar_HJsjBhthonA
+	// found: open.spotifycdn.com/cdn/build/web-player/dwp-now-playing-bar.ba40a300.css @7433 (css rule, 0 declarations)
+	// verified: 1 match in the whole build, all capture IUYGQ1ar_HJsjBhthonA
+	{
+		name: "main-genericButton-button",
+		type: "css",
+		re: /\.(?<cls>\w{16,20}):hover:active,\.\k<cls>:focus-visible:active\{/,
+	},
 
     // Global nav: <div #global-nav-bar> > ... > <div class=searchContainer> [home button][search input]
     {
