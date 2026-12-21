@@ -401,12 +401,13 @@ async function main() {
 }
 
 function removeDuplicates(oldValue, newValue) {
-    if (Array.isArray(oldValue) && Array.isArray(newValue)) {
+   if (Array.isArray(oldValue) && Array.isArray(newValue)) {
         return oldValue.filter(
-            item => !newValue.some(newItem => isDeepStrictEqual(item, newItem))
+            item => !newValue.some(
+                newItem => item?.id === newItem?.id
+            )
         );
     }
-
     if (
         oldValue !== null && newValue !== null &&
         typeof oldValue === "object" && typeof newValue === "object" &&

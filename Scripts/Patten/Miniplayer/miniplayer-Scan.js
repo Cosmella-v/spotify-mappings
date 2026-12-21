@@ -50,12 +50,11 @@ const rules = [
     },
 
     {
-        name: "unk_overlay",
+        name: "overlay",
         type: "css",
         re: /spotify__container--is-desktop \.\w{16,20}\{background:var\(--background-press,#000\)\}\.(?<cls>\w{16,20})\{text-align:center;flex-direction:column;justify-content:center;align-items:center;gap:8px;height:100%;display:flex\}/,
     },
 
-    // was 'unk_Title' in the old file; see note
     {
         name: "unk_overlayTitle",
         type: "css",
@@ -99,7 +98,7 @@ const rules = [
     },
 
     {
-        name: "unk_controlsOverlay",
+        name: "miniplayer-small-controls-container",
         type: "css",
         re: /\.(?<cls>\w{16,20})\{background-color:var\(--over-media-set-background-press,#000000b8\);opacity:0;/,
     },
@@ -129,18 +128,50 @@ const rules = [
     },
 
     {
-        name: "miniplayer-controls-container",
+        name: "miniplayer-control-buttons-container",
         type: "css",
         re: /\.(?<cls>\w{16,20})\{flex:1;justify-content:center;align-items:center;display:flex\}\.\w{16,20}\{position:relative\}\.\w{16,20}\{display:none\}/,
     },
 
     // chained on controls-container; see note
     {
-        name: "miniplayer-play-button",
+        name: "miniplayer-play-button-container",
         type: "css",
         re: /\.(?<ctl>\w{16,20})\{flex:1;justify-content:center;align-items:center;display:flex\}\.\w{16,20}\{position:relative\}\.\w{16,20}\{display:none\}[^]*?\.\k<ctl>>:not\(\.(?<cls>\w{16,20})\)/,
     },
 
+    // e6TvsGvSQBbsCCow3_zi
+    // found: open.spotifycdn.com/cdn/build/web-player/xpui-pip-mini-player.a6da8ac9.css @639 (css rule, 0 declarations)
+    // verified: 1 match in the whole build, all capture e6TvsGvSQBbsCCow3_zi
+    {
+        name: "miniplayer-share-button-container",
+        type: "css",
+        re: /\.(?<cls>\w{16,20}):not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\)\{/,
+    },
+    // rViq4TGvzMQunoHYgDzh
+    // found: open.spotifycdn.com/cdn/build/web-player/xpui-pip-mini-player.a6da8ac9.css @18302 (css rule, 0 declarations)
+    // verified: 1 match in the whole build, all capture rViq4TGvzMQunoHYgDzh
+    {
+        name: "miniplayer-previous-song-button-container",
+        type: "css",
+        re: /\.\w{16,20} \.\w{16,20},\.\w{16,20} \.(?<cls>\w{16,20}),\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20}\{/,
+    },
+    // BBw8SfQz8Vw4K16sYqtx
+    // found: open.spotifycdn.com/cdn/build/web-player/xpui-pip-mini-player.a6da8ac9.css @18200 (css rule, 1 declarations)
+    // verified: 1 match in the whole build, all capture BBw8SfQz8Vw4K16sYqtx
+    {
+        name: "miniplayer-next-song-button-container",
+        type: "css",
+        re: /\.\w{16,20} \.\w{16,20},\.\w{16,20} \.(?<cls>\w{16,20})\{display:block\}/,
+    },
+    // fANmkEsldcYaDiDk5wJL
+    // found: open.spotifycdn.com/cdn/build/web-player/xpui-pip-mini-player.a6da8ac9.css @18390 (css rule, 0 declarations)
+    // verified: 1 match in the whole build, all capture fANmkEsldcYaDiDk5wJL
+    {
+        name: "miniplayer-repeat-button-container",
+        type: "css",
+        re: /\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.(?<cls>\w{16,20}),\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20}\{/,
+    },
     {
         name: "miniplayer-controls-list-gap",
         type: "css",

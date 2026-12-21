@@ -12,16 +12,8 @@ const read = f => {
     if (!cache.has(f.path)) cache.set(f.path, fs.readFileSync(f.path, "utf8"));
     return cache.get(f.path);
 };
-const filesOf = type =>
-    manifest.files.filter(f => (type === "css" ? /\.css$/i : /\.m?js$/i).test(f.relative));
+const filesOf = type => manifest.files.filter(f => (type === "css" ? /\.css$/i : /\.m?js$/i).test(f.relative));
 
-// ---------------------------------------------------------------------------
-// Rules. Generate new ones with:  node FindScan "<name>" --dir <build>
-//
-//   map : the CSS-module export object { wrapper:"..", input:".." } is found by its
-//         KEY NAMES, so minifier renames and key re-ordering don't matter.
-//   re  : regex over the minified code, `cls` is the hashed class name.
-// ---------------------------------------------------------------------------
 const rules = [
     // Toggle switch (the module's keys are: wrapper, indicator, condensed, indicatorWrapper, input)
     {
@@ -60,13 +52,16 @@ const rules = [
     },
 
     // XfguPPuhOyP7lnM_PDAI
-    // found: open.spotifycdn.com/cdn/build/web-player/web-player.630c22ed.js @2251017 (js, 13 tokens)
+    // confidence: 30
+    // found: open.spotifycdn.com/cdn/build/web-player/web-player.2248024a.js @2277289 (js, 13 tokens)
     // verified: 1 match in the whole build, all capture XfguPPuhOyP7lnM_PDAI
+    // self-check: PASS - All matches captured the requested hash
     {
         name: "main-globalNav-navLinkActive",
         type: "js",
-        re: /(?<cls>\w{16,20}):[\w$]+\}\),"aria-label":[\w$]+\.[\w$]+\.get/,
+        re: /,"\w{16,20}",[\w$]+,\{(?<cls>\w{16,20}):[\w$]+\}\),"aria-label"/,
     },
+    
     
     // BZtenCo63gr6Pz1mZxrC
     // found: open.spotifycdn.com/cdn/build/web-player/web-player.630c22ed.js @1222016 (export map, 2 keys)
@@ -116,6 +111,26 @@ const rules = [
         name: "main-globalNav-searchContainer",
         type: "js",
         re: /"(?<cls>\w{16,20})",ref:[\w$]+,children:\[\(0,[\w$]+\.jsx\)\([\w$]+,\{className:"\w{16,20}"\}\),\(0,[\w$]+\.jsx\)\([\w$]+\.[\w$]+,\{value:"search",children:/,
+    },
+
+    // yAneh8mS1FolwrgwEr9D
+    // found: open.spotifycdn.com/cdn/build/web-player/web-player.3eef78ce.css @19888 (css rule, 2 declarations)
+    // verified: 1 match in the whole build, all capture yAneh8mS1FolwrgwEr9D
+    {
+        name: "main-yourLibraryX-entryPoints",
+        type: "css",
+        re: /\.(?<cls>\w{16,20})\{cursor:default;background-color:var\(--background-base\)[;}]/,
+    },
+
+    // U8pWs66XaNepy9_eLqLk
+    // confidence: 30
+    // found: open.spotifycdn.com/cdn/build/web-player/web-player.91595595.js @2182158 (js, 2 tokens)
+    // verified: 1 match in the whole build, all capture U8pWs66XaNepy9_eLqLk
+    // self-check: PASS - All matches captured the requested hash
+    {
+        name: "main-yourLibraryX-library",
+        type: "js",
+        re: /(?<cls>\w{16,20})"\),children:\(0,A\.jsx\)\(D\.Suspense,\{fallback:null,children:\(0,A\.jsx\)\(aM\.M,\{value:"/,
     },
 
     // <input data-top-bar-search type="search" class="<searchBar> <searchInputInput>">

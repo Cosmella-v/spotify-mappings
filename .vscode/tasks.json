@@ -14,6 +14,77 @@
         "close": false,
         "panel": "shared"
       }
+    },
+    {
+      "label": "FindScan",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        ".vscode/FindScanTask.ps1"
+      ],
+      "options": {
+        "env": {
+          "FINDSCAN_NAME": "${input:findscanName}",
+          "FINDSCAN_HASH": "${input:findscanHash}",
+          "FINDSCAN_NEAR": "${input:findscanNear}",
+          "FINDSCAN_DIR": "${input:findscanDir}",
+          "FINDSCAN_MAPPINGS": "${input:findscanMappings}",
+          "FINDSCAN_MAX": "${input:findscanMaxTokens}",
+          "FINDSCAN_JSON": "${input:findscanJson}"
+        }
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "close": false,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "findscanName",
+      "type": "promptString",
+      "description": "String name (class or new name to find)"
+    },
+    {
+      "id": "findscanHash",
+      "type": "promptString",
+      "description": "Hashed class name (blank = automatic lookup)"
+    },
+    {
+      "id": "findscanNear",
+      "type": "promptString",
+      "description": "Nearby literal searches around this exact string (blank = skip)"
+    },
+    {
+      "id": "findscanDir",
+      "type": "promptString",
+      "description": "Export Build location (blank = default)"
+    },
+    {
+      "id": "findscanMappings",
+      "type": "promptString",
+      "description": "Mappings file Custom yaml path (blank = default)"
+    },
+    {
+      "id": "findscanMaxTokens",
+      "type": "promptString",
+      "description": "Context width -> maximum text tokens per side (blank = 60)"
+    },
+    {
+      "id": "findscanJson",
+      "type": "pickString",
+      "description": "Output format (json)",
+      "options": [
+        "false",
+        "true"
+      ]
     }
   ]
 }

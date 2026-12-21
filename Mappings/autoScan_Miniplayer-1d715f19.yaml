@@ -10,7 +10,7 @@ miniplayer-shuffleButton-active:
 miniplayer-repeatButton-active:
  - iXMdjBIomEigmZnzEJhY
 
-unk_overlay:
+overlay:
  - FPOUnNIK5sEJxgYePOe7
 
 unk_overlayTitle:
@@ -34,7 +34,7 @@ main:
 miniplayer-background:
  - DtdEU6DW3N6BYDMA_78l
 
-unk_controlsOverlay:
+miniplayer-small-controls-container:
  - n7BS2oAfcAoFbbqZ2YkA
 
 unk_windowButton:
@@ -49,11 +49,23 @@ miniplayer-album-title:
 miniplayer-album-artist:
  - A2Hs2uQfC_nJgtItEPzg
 
-miniplayer-controls-container:
+miniplayer-control-buttons-container:
  - kia0vSwLS5OGxfNkwx4I
 
-miniplayer-play-button:
+miniplayer-play-button-container:
  - emmypqxN0Xp0bDur3XGm
+
+miniplayer-share-button-container:
+ - e6TvsGvSQBbsCCow3_zi
+
+miniplayer-previous-song-button-container:
+ - rViq4TGvzMQunoHYgDzh
+
+miniplayer-next-song-button-container:
+ - BBw8SfQz8Vw4K16sYqtx
+
+miniplayer-repeat-button-container:
+ - fANmkEsldcYaDiDk5wJL
 
 miniplayer-controls-list-gap:
  - QvJJnJWhSbtXZfCLd5Ot
