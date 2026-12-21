@@ -102,29 +102,6 @@ x-searchInput-searchInputInput:
   - G6DTKTXv84e45RiSjFSv
   - K3dHQa47PC2Zd2e3VSHl
   - llXIo5k34oirOybWOAyl
-progress-bar:
-  - uI8JyD_faatLr66nS5Cb
-  - LS6q7yFFlYCqXoVxEETT
-  - NP0jD9fPfkH_VmIJ4hEg
-  - TywOcKZEqNynWecCiATc
-  - dtlxvrLl80cz9B_ihcuA
-  - kPLEzaZADEAjWLC2
-  - qlztBvYSudkICUPJU5Lk
-  - Nd6cUzZDlHX30QzhnExg
-  - f42lbbUT05gjuREF86Hw
-  - SRfZTwPXaUiVkUEP3uld
-x-progressBar-fillColor:
-  - C_oPDLKHmOSABQwEKgMs
-  - DSFo195E4d4V74MUyRSV
-  - JZ3wV4Y5GgAD0UFsQpE7
-  - TfVTZDI_lRJD2nIOQv3b
-  - dbkoNhkHaGoGEWoY
-  - epWhU7hHGktzlO_dop6z
-  - pghDjOdspOgysFT72xOx
-  - aZtKYi6r4EG1_WHGpmn9
-  - ISEJ4fISQcRgNTF5dVAA
-unk_progressThumb:
-  - qinWev06d0dPqPkQfCov
 miniplayer-smallerPlayerUpsell:
   - _MzIqkUqvXnFzs6PC5GL
   - gDrPbJQiN4Ij2XGL
@@ -186,6 +163,29 @@ contextInfoActions:
   - aMYFDEFgs5t4R9snXvSZ
 jamQrFlip:
   - AHPagzNMycwSjSduHaIn
+progress-bar:
+  - uI8JyD_faatLr66nS5Cb
+  - LS6q7yFFlYCqXoVxEETT
+  - NP0jD9fPfkH_VmIJ4hEg
+  - TywOcKZEqNynWecCiATc
+  - dtlxvrLl80cz9B_ihcuA
+  - kPLEzaZADEAjWLC2
+  - qlztBvYSudkICUPJU5Lk
+  - Nd6cUzZDlHX30QzhnExg
+  - f42lbbUT05gjuREF86Hw
+  - SRfZTwPXaUiVkUEP3uld
+x-progressBar-fillColor:
+  - C_oPDLKHmOSABQwEKgMs
+  - DSFo195E4d4V74MUyRSV
+  - JZ3wV4Y5GgAD0UFsQpE7
+  - TfVTZDI_lRJD2nIOQv3b
+  - dbkoNhkHaGoGEWoY
+  - epWhU7hHGktzlO_dop6z
+  - pghDjOdspOgysFT72xOx
+  - aZtKYi6r4EG1_WHGpmn9
+  - ISEJ4fISQcRgNTF5dVAA
+unk_progressThumb:
+  - qinWev06d0dPqPkQfCov
 miniplayer-spotifyLogo-container:
   - Wkhm_rqc8_UkWESu
   - HhSuoNJcFUABmoELWriR
@@ -1414,6 +1414,7 @@ main-dropDown-dropDown:
   - HGSb7AnVqCacuuDFDyNK
   - i_w_TeKYqtAjLv7FNWEa
   - HYu1OCQf_h6Fufkb2mpc
+  - MiV511XbYLgWc8rDtHQH
 main-dropDown-isSafari:
   - Of6BEUCgzYUI5UDR
   - dmKa90mTDwgspMBRMHNX
