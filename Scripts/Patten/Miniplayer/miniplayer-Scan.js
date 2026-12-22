@@ -139,14 +139,16 @@ const rules = [
         type: "css",
         re: /\.(?<ctl>\w{16,20})\{flex:1;justify-content:center;align-items:center;display:flex\}\.\w{16,20}\{position:relative\}\.\w{16,20}\{display:none\}[^]*?\.\k<ctl>>:not\(\.(?<cls>\w{16,20})\)/,
     },
-
-    // e6TvsGvSQBbsCCow3_zi
-    // found: open.spotifycdn.com/cdn/build/web-player/xpui-pip-mini-player.a6da8ac9.css @639 (css rule, 0 declarations)
-    // verified: 1 match in the whole build, all capture e6TvsGvSQBbsCCow3_zi
+    // VfBE2GhDfGWMRcv2z0Gv
+    // confidence: 25
+    // found: open.spotifycdn.com/cdn/build/web-player/xpui-pip-mini-player.a6da8ac9.css @18434 (css rule, 0 declarations)
+    // verified: 1 match in the whole build, all capture VfBE2GhDfGWMRcv2z0Gv
+    // self-check: PASS - All matches captured the requested hash
+    // Please check before publishing to the repo that it isn't "AMBIGUOUS" when scanning
     {
         name: "miniplayer-shuffle-button-container",
         type: "css",
-        re: /\.(?<cls>\w{16,20}):not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\)\{/,
+        re: /\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.(?<cls>\w{16,20}),\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20}\{/,
     },
     // YPhn2xXKsf6A3eC7ygod
     // confidence: 25
