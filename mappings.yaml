@@ -226,8 +226,10 @@ miniplayer-control-buttons-container:
   - kia0vSwLS5OGxfNkwx4I
 miniplayer-play-button-container:
   - emmypqxN0Xp0bDur3XGm
-miniplayer-share-button-container:
+miniplayer-shuffle-button-container:
   - e6TvsGvSQBbsCCow3_zi
+miniplayer-share-button-container:
+  - YPhn2xXKsf6A3eC7ygod
 miniplayer-previous-song-button-container:
   - rViq4TGvzMQunoHYgDzh
 miniplayer-next-song-button-container:
