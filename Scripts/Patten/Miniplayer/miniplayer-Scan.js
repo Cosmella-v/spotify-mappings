@@ -144,9 +144,20 @@ const rules = [
     // found: open.spotifycdn.com/cdn/build/web-player/xpui-pip-mini-player.a6da8ac9.css @639 (css rule, 0 declarations)
     // verified: 1 match in the whole build, all capture e6TvsGvSQBbsCCow3_zi
     {
-        name: "miniplayer-share-button-container",
+        name: "miniplayer-shuffle-button-container",
         type: "css",
         re: /\.(?<cls>\w{16,20}):not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\),\.\w{16,20}:not\(:disabled,\[aria-disabled=true\]\)\{/,
+    },
+    // YPhn2xXKsf6A3eC7ygod
+    // confidence: 25
+    // found: open.spotifycdn.com/cdn/build/web-player/xpui-pip-mini-player.a6da8ac9.css @18478 (css rule, 0 declarations)
+    // verified: 1 match in the whole build, all capture YPhn2xXKsf6A3eC7ygod
+    // self-check: PASS - All matches captured the requested hash
+    // Please check before publishing to the repo that it isn't "AMBIGUOUS" when scanning
+    {
+        name: "miniplayer-share-button-container",
+        type: "css",
+        re: /\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20},\.\w{16,20} \.(?<cls>\w{16,20}),\.\w{16,20} \.\w{16,20},\.\w{16,20} \.\w{16,20}\{/,
     },
     // rViq4TGvzMQunoHYgDzh
     // found: open.spotifycdn.com/cdn/build/web-player/xpui-pip-mini-player.a6da8ac9.css @18302 (css rule, 0 declarations)
