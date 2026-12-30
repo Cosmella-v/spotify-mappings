@@ -1687,6 +1687,8 @@ main-entityHeader-backgroundColor:
   - N6W22Ky7W6I93tr3vrqE
 main-entityHeader-bold:
   - H0vWBc23fJOetym6NudG
+main-entityHeader-bullet:
+  - SszJ74FBZyLzpsi0Avd_
 main-entityHeader-circle:
   - ta4ePOlmGXjBYPTd90lh
   - bFk_NMEUnLXlvWOc9N7Q
@@ -1764,7 +1766,6 @@ main-entityHeader-divider:
   - cwcaHZRFNnR6wW4g7ofM
   - uYqkZmwACSTQwgJ7ijPQ
   - ZQpR6AIduW0wEvrKDaDQ
-  - SszJ74FBZyLzpsi0Avd_
   - EvHzssefxXEYyUGyd6c1
   - _KWrVsLzOrskCRdBu1Jb
 main-entityHeader-episode:
